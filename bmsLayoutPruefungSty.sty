@@ -9,6 +9,11 @@
 %% \pruefungsNummer
 \newcommand{\pruefungsNummer}{Pruefungsnummer mit renewcommand «pruefungsNummer» überschreiben.}
 \newcommand{\pruefungsTeil}{}%% Prüfungsteil mit renewcommand «pruefungsTeil» überschreiben}
+
+%% Vor und Nachname können bei nachprüfungen überschrieben werden
+\newcommand{\pruefungNPVorname}{............................}  
+\newcommand{\pruefungNPNachname}{............................}  
+
 %% \datum
 \newcommand{\pruefungsDatum}{Pruefungsdatum mit renewcommand «pruefungsDatum» überschreiben.}
 \newcommand{\pruefungsVorgabeZeit}{Pruefungsvorgabezeit mit renewcommand «pruefungsVorgabeZeit» überschreiben.}
@@ -132,6 +137,7 @@ Taschenrechner.}
 
 \newtotcounter{maxpunkte}
 \newcommand{\pruefungsIntro}{\setcounter{maxpunkte}{0}%%
+
 %
 \setlength{\headheight}{15mm}%
 % 
@@ -139,19 +145,16 @@ Taschenrechner.}
 \pagestyle{fancy}
 \thispagestyle{firstPageStylePruefung}
 %
-\begin{tabular}{|l@{:\,}p{57mm}l@{:\,}p{45mm}|}%%
+\begin{tabular}{|l@{: }p{53mm}l@{: }p{45mm}|}%%
 \hline%%
 {\color{gray}Thema}            & {\,\,\textbf\pruefungsThema{}}& {\color{gray}Prüfungsdatum}&{\,\,\textbf\pruefungsDatum{}}\\\hline%%
 
 {\color{gray}Klasse}           & {\,\,\textbf\klasse{}}&{\color{gray}Vorgabezeit}& {\,\,\color{gray}\pruefungsVorgabeZeit{}\,}\\\hline%%
 
 {\color{gray}Prüfungsnummer}   & {\,\,\color{gray}\pruefungsNummer{}}  & {\color{gray}Prüfungsteil}&{\,\,\color{gray}\pruefungsTeil{}}\\\hline%%
+\textbf{Vorname} & \TRAINER{\vspace{-3.5mm}\color{red}Lehrer/Lsg.}\noTRAINER{\pruefungNPVorname{}} & \noTRAINER{\textbf{Familienname}} & \noTRAINER{\pruefungNPNachname{}}\\%%
 
-\textbf{Vorname\vphantom{$\Spvek{8;8}$}}               & \noTRAINER{............................} \TRAINER{{\color{red}Lehrer/Lösungen}} &
-\textbf{Familienname}   & ............................\\%%
-
-
-Punkte (Max.\,\total{maxpunkte})  & ............................ & Note          & ............................\\%%
+Punkte (Max.\,\total{maxpunkte})  & \noTRAINER{............................} & \noTRAINER{Note}          & \noTRAINER{............................}\\%%
 
 \hline%%
 \end{tabular}%%
